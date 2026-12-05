@@ -1,0 +1,1599 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DPL Contractors | CRDM Final HR Telephonic Script Portal</title>
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- FontAwesome 6 Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  
+  <!-- Google Fonts: Inter & Outfit -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Outfit:wght@500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Outfit', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            dpl: {
+              950: '#05110a',
+              900: '#0b2216',
+              850: '#102e1f',
+              800: '#163b28',
+              700: '#1f4e36',
+              border: '#1a432c',
+              gold: '#c99d42',
+              goldLight: '#e5be6b',
+              goldHover: '#b58a33',
+              goldSubtle: 'rgba(201, 157, 66, 0.12)',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar { width: 7px; height: 7px; }
+    ::-webkit-scrollbar-track { background: #05110a; }
+    ::-webkit-scrollbar-thumb { background: #1f4e36; border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: #c99d42; }
+
+    /* Spoken Speech Quote Style */
+    .speech-quote {
+      position: relative;
+      background: #ffffff;
+      border-left: 5px solid #0b2216;
+      box-shadow: 0 4px 20px -4px rgba(11, 34, 22, 0.08), 0 2px 6px -2px rgba(0, 0, 0, 0.04);
+    }
+    .speech-quote-gold {
+      border-left-color: #c99d42;
+    }
+    .speech-quote-alert {
+      border-left-color: #dc2626;
+      background: #fffafa;
+    }
+
+    /* Visual Placeholder Badges (No Input Forms) */
+    .badge-var {
+      display: inline-flex;
+      align-items: center;
+      background: #fef3c7;
+      color: #92400e;
+      border: 1px solid #fcd34d;
+      font-weight: 700;
+      padding: 1px 7px;
+      border-radius: 5px;
+      font-size: 0.9em;
+      letter-spacing: -0.01em;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+    }
+
+    /* Stage Directions */
+    .stage-direction {
+      background: #f1f5f9;
+      border-left: 3px solid #64748b;
+      font-style: italic;
+      color: #475569;
+    }
+
+    /* Active Navigation Step */
+    .nav-step.active {
+      background-color: #0b2216;
+      color: #ffffff;
+      border-left-color: #c99d42;
+    }
+    .nav-step.active .step-num {
+      background-color: #c99d42;
+      color: #05110a;
+    }
+  </style>
+</head>
+
+<body class="bg-slate-100 text-slate-800 font-sans antialiased min-h-screen flex flex-col selection:bg-amber-100 selection:text-amber-900">
+
+  <!-- ==================== TOP STICKY CRDM HUD ==================== -->
+  <header class="bg-dpl-900 border-b border-dpl-border sticky top-0 z-40 shadow-xl text-white">
+    <div class="max-w-[1550px] mx-auto px-4 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-3">
+      
+      <!-- Brand & Title -->
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-lg bg-dpl-800 border border-dpl-gold/80 flex flex-col items-center justify-center p-1 shadow">
+          <span class="text-xs font-black text-dpl-gold tracking-tight leading-none">DPL</span>
+          <span class="text-[6.5px] text-gray-300 font-bold uppercase tracking-wider">Contractors</span>
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <h1 class="text-white font-extrabold text-base tracking-wide font-display">CRDM Final HR Telephonic Script</h1>
+            <span class="text-[10px] bg-emerald-500/20 text-emerald-300 px-2.5 py-0.5 rounded-full border border-emerald-500/40 font-bold uppercase tracking-wider">Senior HR Round</span>
+          </div>
+          <p class="text-[11px] text-emerald-200/70">Client Recruiter Decision Management &bull; Offer Stage Clearance</p>
+        </div>
+      </div>
+
+      <!-- Center: Call Timer & Status -->
+      <div class="flex items-center gap-3 bg-dpl-950/95 border border-dpl-border px-3.5 py-1.5 rounded-xl shadow-inner">
+        <div class="flex items-center gap-2">
+          <span id="call-status-indicator" class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+          <span id="call-status-label" class="text-xs font-semibold text-emerald-300">Ready to Dial</span>
+        </div>
+        <span class="text-dpl-border text-sm">|</span>
+        <div class="font-mono text-sm font-bold text-white tracking-widest" id="call-timer">00:00</div>
+        <div class="flex items-center gap-1.5 ml-1">
+          <button id="btn-timer-toggle" onclick="toggleTimer()" class="px-2.5 py-0.5 rounded bg-emerald-600 hover:bg-emerald-500 text-[11px] text-white font-semibold transition-colors flex items-center gap-1">
+            <i class="fa-solid fa-play text-[9px]" id="timer-icon"></i>
+            <span id="timer-action-text">Start</span>
+          </button>
+          <button onclick="resetTimer()" class="px-2 py-0.5 rounded bg-dpl-800 hover:bg-dpl-700 text-[11px] text-gray-300 transition-colors" title="Reset Timer">
+            <i class="fa-solid fa-rotate-right text-[10px]"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Quick Action Shortcuts -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <!-- Direct Assessment Portal Link -->
+        <a href="https://all-in-one-gear.vercel.app/" target="_blank" rel="noopener noreferrer" 
+           class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-gradient-to-r from-dpl-gold to-dpl-goldLight hover:from-dpl-goldHover hover:to-dpl-gold text-dpl-950 font-bold text-xs shadow hover:brightness-105 transition-all">
+          <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+          <span>Portal (JD / PC)</span>
+        </a>
+
+        <!-- Corporate Cheat Sheet Modal Trigger (Matches CRAB Round) -->
+        <button onclick="openCredentialsModal()" class="px-3 py-1.5 rounded-lg bg-dpl-800 hover:bg-dpl-700 text-dpl-gold text-xs font-semibold border border-dpl-border transition-colors flex items-center gap-1.5">
+          <i class="fa-solid fa-building-shield"></i>
+          <span>Company Cheat Sheet</span>
+        </button>
+
+        <!-- Jump to MoHUA / Stanford Objections -->
+        <a href="#objection-hub" class="px-3 py-1.5 rounded-lg bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 text-xs font-semibold border border-amber-500/40 transition-colors flex items-center gap-1.5">
+          <i class="fa-solid fa-shield-halved"></i>
+          <span class="hidden sm:inline">MoHUA Objections</span>
+        </a>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- ==================== MAIN WORKSPACE ==================== -->
+  <div class="max-w-[1550px] mx-auto px-4 sm:px-6 py-6 w-full flex-1 flex flex-col lg:flex-row gap-6">
+
+    <!-- ==================== LEFT STICKY STEPPER ==================== -->
+    <aside class="lg:w-72 flex-shrink-0">
+      <div class="sticky top-20 space-y-4">
+        
+        <div class="bg-white border border-slate-200 rounded-2xl p-4 shadow-sm space-y-4">
+          <div>
+            <span class="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">CRDM Stage Flow</span>
+            <h2 class="text-xs font-bold text-slate-800 tracking-tight">Final Senior HR Navigation</h2>
+          </div>
+
+          <nav class="space-y-1 text-xs font-medium" id="script-nav">
+          <a href="#section-1" class="nav-step flex items-center gap-2.5 px-3 py-2 rounded-xl border-l-4 border-transparent text-slate-600 hover:bg-slate-50 transition-all">
+            <span class="step-num w-6 h-6 rounded-lg bg-slate-100 text-slate-600 flex items-center justify-center font-bold text-[11px] flex-shrink-0">1</span>
+            <div class="truncate">
+              <span class="block font-semibold truncate">Opening &amp; Verification</span>
+              <span class="text-[10px] text-slate-400">Language &amp; 30-min check</span>
+            </div>
+          </a>
+
+          <a href="#section-2" class="nav-step flex items-center gap-2.5 px-3 py-2 rounded-xl border-l-4 border-transparent text-slate-600 hover:bg-slate-50 transition-all">
+            <span class="step-num w-6 h-6 rounded-lg bg-slate-100 text-slate-600 flex items-center justify-center font-bold text-[11px] flex-shrink-0">2</span>
+            <div class="truncate">
+              <span class="block font-semibold truncate">Behavioral &amp; Culture Fit</span>
+              <span class="text-[10px] text-slate-400">Leadership fit questions</span>
+            </div>
+          </a>
+
+          <a href="#ai-prompt-card" class="nav-step flex items-center gap-2.5 px-3 py-2 rounded-xl border-l-4 border-transparent text-purple-700 hover:bg-purple-50 transition-all">
+            <span class="w-6 h-6 rounded-lg bg-purple-100 text-purple-800 flex items-center justify-center font-bold text-[11px] flex-shrink-0">
+              <i class="fa-solid fa-wand-magic-sparkles text-[10px]"></i>
+            </span>
+            <div class="truncate">
+              <span class="block font-semibold truncate">AI 5-Question Prompt</span>
+              <span class="text-[10px] text-purple-600">Behavioral Generator</span>
+            </div>
+          </a>
+
+          <a href="#section-3" class="nav-step flex items-center gap-2.5 px-3 py-2 rounded-xl border-l-4 border-transparent text-slate-600 hover:bg-slate-50 transition-all">
+            <span class="step-num w-6 h-6 rounded-lg bg-slate-100 text-slate-600 flex items-center justify-center font-bold text-[11px] flex-shrink-0">3</span>
+            <div class="truncate">
+              <span class="block font-semibold truncate">Project &amp; Accreditations</span>
+              <span class="text-[10px] text-slate-400">4-Stage BGV &amp; MoHUA</span>
+            </div>
+          </a>
+
+          <a href="#section-4" class="nav-step flex items-center gap-2.5 px-3 py-2 rounded-xl border-l-4 border-transparent text-slate-600 hover:bg-slate-50 transition-all">
+            <span class="step-num w-6 h-6 rounded-lg bg-slate-100 text-slate-600 flex items-center justify-center font-bold text-[11px] flex-shrink-0">4</span>
+            <div class="truncate">
+              <span class="block font-semibold truncate">Benefits &amp; Service Terms</span>
+              <span class="text-[10px] text-slate-400">₹50L Medical, Hours, Leave</span>
+            </div>
+          </a>
+
+          <a href="#section-5" class="nav-step flex items-center gap-2.5 px-3 py-2 rounded-xl border-l-4 border-transparent text-slate-600 hover:bg-slate-50 transition-all">
+            <span class="step-num w-6 h-6 rounded-lg bg-slate-100 text-slate-600 flex items-center justify-center font-bold text-[11px] flex-shrink-0">5</span>
+            <div class="truncate">
+              <span class="block font-semibold truncate">CTC &amp; 48-Hour Docs</span>
+              <span class="text-[10px] text-slate-400">Annexure I &amp; Verification</span>
+            </div>
+          </a>
+
+          <a href="#section-close" class="nav-step flex items-center gap-2.5 px-3 py-2 rounded-xl border-l-4 border-transparent text-slate-600 hover:bg-slate-50 transition-all">
+            <span class="step-num w-6 h-6 rounded-lg bg-slate-100 text-slate-600 flex items-center justify-center font-bold text-[11px] flex-shrink-0">6</span>
+            <div class="truncate">
+              <span class="block font-semibold truncate">Selection &amp; Closing</span>
+              <span class="text-[10px] text-slate-400">Offer within 24 hours</span>
+            </div>
+          </a>
+
+          <a href="#objection-hub" class="nav-step flex items-center gap-2.5 px-3 py-2 rounded-xl border-l-4 border-transparent text-amber-800 bg-amber-50/60 hover:bg-amber-100 transition-all">
+            <span class="w-6 h-6 rounded-lg bg-amber-200 text-amber-900 flex items-center justify-center font-bold text-[11px] flex-shrink-0">
+              <i class="fa-solid fa-scale-balanced text-[10px]"></i>
+            </span>
+            <div class="truncate">
+              <span class="block font-semibold truncate">CRDM Objection Hub</span>
+              <span class="text-[10px] text-amber-700">Stanford &amp; MoHUA FAQs</span>
+            </div>
+          </a>
+
+        </nav>
+
+        <!-- Quick Reminders -->
+        <div class="pt-3 border-t border-slate-100 text-[11px] space-y-1.5 text-slate-500">
+          <div class="flex items-center gap-2">
+            <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
+            <span><strong>24 Hours:</strong> Offer letter commitment</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="w-2.5 h-2.5 rounded-full bg-dpl-gold"></span>
+            <span><strong>Stage 3 BGV:</strong> Mandatory credentials</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="w-2.5 h-2.5 rounded-full bg-blue-500"></span>
+            <span><strong>50% Spons.:</strong> Reimbursed in 1st mo.</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Live Quick-Reference Sidebar Card (Instant Agent Glance) -->
+      <div class="bg-dpl-900 border border-dpl-border rounded-2xl p-4 text-white shadow-sm space-y-3">
+        <div class="flex items-center justify-between pb-2 border-b border-dpl-border/70">
+          <span class="text-[11px] font-bold text-dpl-gold uppercase tracking-wider flex items-center gap-1.5">
+            <i class="fa-solid fa-bolt text-xs"></i> Quick Reference
+          </span>
+          <button onclick="openCredentialsModal()" class="text-[10px] text-gray-300 hover:text-white underline">Expand All</button>
+        </div>
+
+        <div class="space-y-2 text-[11px]">
+          <div>
+            <span class="text-gray-400 block text-[9.5px] uppercase">Entity Name</span>
+            <span class="font-semibold text-white">DPL Construction Pvt Ltd</span>
+          </div>
+          <div>
+            <span class="text-gray-400 block text-[9.5px] uppercase">CIN Number</span>
+            <span class="font-mono text-dpl-gold font-bold select-all">U70200TG2017PTC118872</span>
+          </div>
+          <div class="grid grid-cols-2 gap-1.5">
+            <div>
+              <span class="text-gray-400 block text-[9.5px] uppercase">Australia Lic.</span>
+              <span class="font-mono text-white font-semibold">391122C</span>
+            </div>
+            <div>
+              <span class="text-gray-400 block text-[9.5px] uppercase">ACN</span>
+              <span class="font-mono text-white font-semibold">656 707 961</span>
+            </div>
+          </div>
+          <div class="pt-1.5 border-t border-dpl-border/50">
+            <span class="text-gray-400 block text-[9.5px] uppercase">Direct Lines &amp; Hours</span>
+            <span class="font-semibold text-white">+91 8062386100, 6101</span>
+            <span class="text-[10px] text-gray-400 block">10:00 AM – 7:00 PM (Mon–Sat)</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </aside>
+
+  <!-- ==================== MAIN SCRIPT CONTENT ==================== -->
+    <main class="flex-1 space-y-8 min-w-0">
+
+      <!-- ==================== SECTION 1: OPENING & RE-CONFIRMATION ==================== -->
+      <section id="section-1" class="scroll-mt-24 bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 shadow-sm space-y-6">
+        
+        <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-slate-100">
+          <div>
+            <span class="inline-flex items-center gap-1 text-[11px] font-bold text-dpl-gold tracking-widest uppercase bg-dpl-goldSubtle px-2.5 py-0.5 rounded-md">
+              <i class="fa-solid fa-phone-volume text-[10px]"></i> SECTION 01
+            </span>
+            <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 font-display mt-1">Opening &amp; Basic Details Verification</h2>
+          </div>
+          <div class="text-xs text-slate-400 font-medium flex items-center gap-1.5 bg-slate-50 px-3 py-1.5 rounded-lg border border-slate-200">
+            <i class="fa-regular fa-clock text-slate-500"></i> Est. Duration: 2–3 Minutes
+          </div>
+        </div>
+
+        <!-- Dialogue Block 1: Identification & Language -->
+        <div class="space-y-3">
+          <div class="speech-quote p-5 rounded-xl text-slate-900 text-base sm:text-lg leading-relaxed space-y-3">
+            <p>
+              "Good Morning / Afternoon / Evening, am I talking to Mr. <span class="badge-var">[Candidate's Name]</span>?"
+            </p>
+          </div>
+          <div class="stage-direction p-3 rounded-lg text-xs flex items-center gap-2">
+            <i class="fa-solid fa-pause text-slate-400"></i>
+            <span><strong>Agent Action:</strong> Wait for candidate confirmation.</span>
+          </div>
+
+          <div class="speech-quote p-5 rounded-xl text-slate-900 text-base sm:text-lg leading-relaxed">
+            "Are you more comfortable continuing our discussion in <strong>Hindi</strong> or <strong>English</strong>?"
+          </div>
+        </div>
+
+        <!-- Dialogue Block 2: 30-Minute Check & Offer Horizon -->
+        <div class="space-y-3 pt-2">
+          <div class="speech-quote p-5 rounded-xl text-slate-900 text-base sm:text-lg leading-relaxed space-y-4">
+            <p>
+              "This side <span class="badge-var">[HR Name]</span> calling from <strong>DPL Contractors</strong>, also officially known as <strong>DPL Construction Private Limited</strong>. I am an HR Manager, and this call is regarding the senior HR round which is pending.
+            </p>
+            <p class="font-bold text-slate-950 text-lg">
+              Are you available for the next 30 minutes?"
+            </p>
+          </div>
+          <div class="stage-direction p-3 rounded-lg text-xs flex items-center gap-2">
+            <i class="fa-solid fa-pause text-slate-400"></i>
+            <span><strong>Agent Action:</strong> Wait for confirmation.</span>
+          </div>
+
+          <div class="speech-quote speech-quote-gold p-5 rounded-xl text-slate-900 text-base sm:text-lg leading-relaxed space-y-3">
+            <p>
+              "Thank you for the confirmation. To give you a brief overview of our call today: we will be sharing the complete project details assigned to you, the date of joining, salary structure, and all corporate benefits you are entitled to with DPL Construction.
+            </p>
+            <p class="font-semibold text-emerald-900 bg-emerald-50 p-3 rounded-lg border border-emerald-200">
+              <i class="fa-solid fa-circle-check text-emerald-600 mr-1.5"></i>
+              If you clear this round, we will issue your formal Offer Letter within <strong>24 working hours</strong>."
+            </p>
+          </div>
+        </div>
+
+        <!-- Dialogue Block 3: Verification Questions -->
+        <div class="space-y-3 pt-2">
+          <div class="text-xs font-bold text-slate-500 uppercase tracking-wider">RE-CONFIRMATION OF APPLICATION PARAMETERS:</div>
+          
+          <div class="speech-quote p-5 rounded-xl text-slate-900 text-base sm:text-lg leading-relaxed space-y-4">
+            <p>
+              "So before we move ahead in this senior HR round, let me re-confirm a few basic details of yours:
+            </p>
+            <p class="font-medium">
+              Could you please confirm that you have applied for the designation of <span class="badge-var">[Candidate's Designation]</span>?"
+            </p>
+            <div class="stage-direction p-2.5 rounded text-xs">
+              <strong>Agent Action:</strong> Wait for confirmation.
+            </div>
+            <p class="font-medium pt-1">
+              "Could you please confirm that the location which you have applied for is <span class="badge-var">[Candidate's Preferred Location]</span>?"
+            </p>
+          </div>
+
+          <div class="stage-direction p-3 rounded-lg text-xs text-slate-700 bg-slate-100 flex items-center justify-between">
+            <span><strong>Script Flow Rule:</strong> If details match your CRM records, proceed immediately to <strong>Section 2</strong>.</span>
+            <span class="text-[10px] font-bold text-emerald-700 bg-emerald-100 px-2 py-0.5 rounded">MATCH &rarr; SECTION 2</span>
+          </div>
+        </div>
+
+        <!-- Mismatch Objection Box -->
+        <div class="rounded-xl border border-rose-200 bg-rose-50/70 p-4 sm:p-5">
+          <div class="flex items-start gap-3">
+            <span class="w-7 h-7 rounded-lg bg-rose-600 text-white flex items-center justify-center flex-shrink-0 text-xs mt-0.5 shadow-sm">
+              <i class="fa-solid fa-circle-xmark"></i>
+            </span>
+            <div class="space-y-2 flex-1">
+              <span class="text-xs font-bold text-rose-900 uppercase tracking-wider block">
+                IN CASE DETAILS DO NOT MATCH CRM RECORDS:
+              </span>
+              <div class="speech-quote speech-quote-alert p-4 rounded-lg text-slate-900 text-sm sm:text-base leading-relaxed bg-white">
+                "There seems to be a problem with my records. Please allow me some time to check with the team regarding this and get the correct details updated over our HR records. Please wait for my call back; I will call you in some time."
+              </div>
+              <p class="text-xs text-rose-800 italic pt-1">
+                &rarr; End call politely, cross-verify candidate file with recruitment lead, update records, and redial.
+              </p>
+            </div>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- ==================== SECTION 2: BEHAVIORAL & CULTURAL FIT ==================== -->
+      <section id="section-2" class="scroll-mt-24 bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 shadow-sm space-y-6">
+        
+        <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-slate-100">
+          <div>
+            <span class="inline-flex items-center gap-1 text-[11px] font-bold text-dpl-gold tracking-widest uppercase bg-dpl-goldSubtle px-2.5 py-0.5 rounded-md">
+              <i class="fa-solid fa-users-gear text-[10px]"></i> SECTION 02
+            </span>
+            <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 font-display mt-1">Behavioral &amp; Cultural Fit Round</h2>
+          </div>
+          <div class="text-xs text-slate-400 font-medium flex items-center gap-1.5 bg-slate-50 px-3 py-1.5 rounded-lg border border-slate-200">
+            <i class="fa-regular fa-clock text-slate-500"></i> Est. Duration: 6–8 Minutes
+          </div>
+        </div>
+
+        <!-- Congratulatory Opening -->
+        <div class="speech-quote p-5 rounded-xl text-slate-900 text-base sm:text-lg leading-relaxed space-y-4">
+          <p>
+            "Thank you for confirming the basic details with me. <strong>You have successfully cleared your behavioral and technical round of interviews</strong>, great work on that!"
+          </p>
+          <p>
+            "So first let me brief you regarding the basic details of the offer which we have with us for you. We are currently hiring for the project <span class="badge-var">[Mention Name of Project]</span> at the <span class="badge-var">[Mention Location]</span> location.
+          </p>
+          <p>
+            We can see that your salary expectation is <span class="badge-var">[Mention Salary Expectation]</span> and we are happy to tell you that <strong>we are able to match the same</strong>; we will come to the exact salary details in the later part of our call.
+          </p>
+          <p class="font-medium text-slate-950 pt-1">
+            So before we move ahead with discussing the key terms of the offer, I would like to ask a few questions that will help me understand your cultural and operational fit for this leadership role:
+          </p>
+          <p class="text-sm text-slate-600 bg-slate-50 p-3 rounded-lg border border-slate-200">
+            You have around <span class="badge-var">[Total Years]</span> years of total experience, working as a <span class="badge-var">[Candidate's Role]</span>."
+          </p>
+        </div>
+
+        <!-- 5 Core Behavioral Questions -->
+        <div class="space-y-4 pt-2">
+          <div class="text-xs font-bold text-slate-500 uppercase tracking-wider">MANDATORY CULTURAL FIT QUESTIONS:</div>
+
+          <!-- Q1 -->
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/90 space-y-2">
+            <div class="flex items-start gap-3">
+              <span class="w-7 h-7 rounded-full bg-dpl-900 text-dpl-gold flex items-center justify-center font-bold text-xs flex-shrink-0 mt-0.5 shadow-sm">1</span>
+              <div class="text-slate-900 text-base sm:text-lg font-medium leading-relaxed">
+                "What attracted you to our organization at this stage of your career, and what makes this the right next step for you?"
+              </div>
+            </div>
+            <div class="stage-direction p-2 rounded text-[11px] ml-10">Wait for candidate answer.</div>
+          </div>
+
+          <!-- Q2 -->
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/90 space-y-2">
+            <div class="flex items-start gap-3">
+              <span class="w-7 h-7 rounded-full bg-dpl-900 text-dpl-gold flex items-center justify-center font-bold text-xs flex-shrink-0 mt-0.5 shadow-sm">2</span>
+              <div class="text-slate-900 text-base sm:text-lg font-medium leading-relaxed">
+                "How would you describe your current organisation and work culture?"
+              </div>
+            </div>
+            <div class="stage-direction p-2 rounded text-[11px] ml-10">Wait for candidate answer.</div>
+          </div>
+
+          <!-- Q3 -->
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/90 space-y-2">
+            <div class="flex items-start gap-3">
+              <span class="w-7 h-7 rounded-full bg-dpl-900 text-dpl-gold flex items-center justify-center font-bold text-xs flex-shrink-0 mt-0.5 shadow-sm">3</span>
+              <div class="text-slate-900 text-base sm:text-lg font-medium leading-relaxed">
+                "What type of workplace culture and management style enables you to do your best work?"
+              </div>
+            </div>
+            <div class="stage-direction p-2 rounded text-[11px] ml-10">Wait for candidate answer.</div>
+          </div>
+
+          <!-- Q4 -->
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/90 space-y-2">
+            <div class="flex items-start gap-3">
+              <span class="w-7 h-7 rounded-full bg-dpl-900 text-dpl-gold flex items-center justify-center font-bold text-xs flex-shrink-0 mt-0.5 shadow-sm">4</span>
+              <div class="text-slate-900 text-base sm:text-lg font-medium leading-relaxed">
+                "Tell me about a time you strongly disagreed with a senior executive or cross-functional team on strategy. How did you handle the conversation and reach alignment?"
+              </div>
+            </div>
+            <div class="stage-direction p-2 rounded text-[11px] ml-10">Wait for candidate answer.</div>
+          </div>
+
+          <!-- Q5 -->
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/90 space-y-2">
+            <div class="flex items-start gap-3">
+              <span class="w-7 h-7 rounded-full bg-dpl-900 text-dpl-gold flex items-center justify-center font-bold text-xs flex-shrink-0 mt-0.5 shadow-sm">5</span>
+              <div class="text-slate-900 text-base sm:text-lg font-medium leading-relaxed">
+                "How do you handle a high-performing individual who produces strong numbers but negatively impacts team morale or culture?"
+              </div>
+            </div>
+            <div class="stage-direction p-2 rounded text-[11px] ml-10">Wait for candidate answer.</div>
+          </div>
+
+        </div>
+
+        <!-- Transition to Technical / Execution Responsibilities -->
+        <div class="speech-quote p-4 rounded-xl text-slate-900 text-base sm:text-lg leading-relaxed font-normal">
+          "Thank you for answering those questions. Let's move to the operational and technical side of the conversation—please answer a few questions related to your daily work responsibilities."
+        </div>
+
+      </section>
+
+      <!-- ==================== IN-BROWSER AI QUESTION GENERATOR ENGINE ==================== -->
+      <section id="ai-prompt-card" class="scroll-mt-24 bg-gradient-to-br from-dpl-950 via-dpl-900 to-dpl-950 border-2 border-dpl-gold/50 rounded-2xl p-6 sm:p-7 shadow-2xl text-white space-y-5">
+        
+        <div class="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-dpl-border">
+          <div class="flex items-center gap-2.5">
+            <span class="w-10 h-10 rounded-xl bg-dpl-gold/20 border border-dpl-gold/60 flex items-center justify-center text-dpl-gold text-base shadow">
+              <i class="fa-solid fa-brain"></i>
+            </span>
+            <div>
+              <div class="flex items-center gap-2">
+                <h3 class="text-base sm:text-lg font-extrabold font-display text-white">In-Portal AI Question Generator</h3>
+                <span class="text-[10px] bg-emerald-500/20 text-emerald-300 px-2 py-0.5 rounded-full border border-emerald-500/40 font-bold uppercase tracking-wider">Live Engine</span>
+              </div>
+              <p class="text-xs text-gray-300">Generate 5 tailored, progressive behavioral &amp; operational questions instantly</p>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-2">
+            <button onclick="toggleApiKeyInput()" class="text-[11px] text-dpl-gold hover:text-dpl-goldLight underline flex items-center gap-1">
+              <i class="fa-solid fa-key text-[10px]"></i>
+              <span id="api-toggle-label">Configure Gemini API Key (Optional)</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Optional Gemini API Key Drawer -->
+        <div id="api-key-drawer" class="hidden p-3.5 bg-dpl-950/80 rounded-xl border border-dpl-border space-y-2 text-xs">
+          <label class="block text-gray-300 font-semibold">Gemini API Key (Optional - leave blank to use the high-accuracy Instant Offline Engine):</label>
+          <div class="flex gap-2">
+            <input type="password" id="user-gemini-key" placeholder="AIzaSy..." class="flex-1 px-3 py-1.5 rounded-lg bg-dpl-900 border border-dpl-border text-white text-xs font-mono focus:outline-none focus:border-dpl-gold" />
+            <button onclick="saveApiKey()" class="px-3 py-1.5 rounded-lg bg-dpl-800 hover:bg-dpl-700 text-dpl-gold font-bold text-xs border border-dpl-border">Save</button>
+          </div>
+          <p class="text-[10px] text-gray-400">Stored only in your browser session memory.</p>
+        </div>
+
+        <!-- Input & Controls Bar -->
+        <div class="space-y-3">
+          <div class="flex flex-col sm:flex-row gap-3">
+            <div class="relative flex-1">
+              <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-gray-400 text-xs">
+                <i class="fa-solid fa-briefcase"></i>
+              </div>
+              <input 
+                type="text" 
+                id="target-designation-input" 
+                placeholder="Enter Candidate Designation (e.g. Senior Project Manager, Billing Engineer, Safety Officer, MEP Lead, Planning Engineer)..." 
+                class="w-full pl-9 pr-4 py-3 rounded-xl bg-dpl-950 border border-dpl-border/90 text-white placeholder-gray-400 text-xs sm:text-sm font-medium focus:outline-none focus:ring-2 focus:ring-dpl-gold focus:border-transparent transition-all shadow-inner"
+                onkeydown="if(event.key === 'Enter') generateInterviewQuestions()"
+              />
+            </div>
+            <button 
+              id="btn-generate-ai" 
+              onclick="generateInterviewQuestions()" 
+              class="px-5 py-3 rounded-xl bg-gradient-to-r from-dpl-gold to-dpl-goldLight hover:from-dpl-goldHover hover:to-dpl-gold text-dpl-950 font-extrabold text-xs sm:text-sm flex items-center justify-center gap-2 transition-all shadow-lg hover:shadow-dpl-gold/20 flex-shrink-0"
+            >
+              <i class="fa-solid fa-wand-magic-sparkles"></i>
+              <span id="btn-generate-text">Generate 5 Questions</span>
+            </button>
+          </div>
+
+          <!-- Quick Suggestion Pills -->
+          <div class="flex items-center gap-1.5 flex-wrap text-[11px] text-gray-400">
+            <span class="font-medium text-gray-400">Quick Select:</span>
+            <button onclick="quickFillRole('Senior Project Manager')" class="px-2 py-0.5 rounded-md bg-dpl-800/80 hover:bg-dpl-700 text-gray-300 hover:text-white border border-dpl-border transition-colors">Sr. Project Manager</button>
+            <button onclick="quickFillRole('Billing & Quantity Surveyor')" class="px-2 py-0.5 rounded-md bg-dpl-800/80 hover:bg-dpl-700 text-gray-300 hover:text-white border border-dpl-border transition-colors">Billing &amp; QS</button>
+            <button onclick="quickFillRole('Chief Safety Officer (HSE)')" class="px-2 py-0.5 rounded-md bg-dpl-800/80 hover:bg-dpl-700 text-gray-300 hover:text-white border border-dpl-border transition-colors">HSE Safety Lead</button>
+            <button onclick="quickFillRole('MEP & Infrastructure Lead')" class="px-2 py-0.5 rounded-md bg-dpl-800/80 hover:bg-dpl-700 text-gray-300 hover:text-white border border-dpl-border transition-colors">MEP Lead</button>
+            <button onclick="quickFillRole('Planning Engineer (Primavera P6)')" class="px-2 py-0.5 rounded-md bg-dpl-800/80 hover:bg-dpl-700 text-gray-300 hover:text-white border border-dpl-border transition-colors">Planning Engineer</button>
+          </div>
+        </div>
+
+        <!-- Generated Questions Display Grid -->
+        <div id="ai-output-container" class="space-y-3 pt-2">
+          
+          <!-- Empty State (Placeholder) -->
+          <div id="ai-empty-state" class="p-6 rounded-xl bg-dpl-950/60 border border-dpl-border/70 text-center space-y-2">
+            <i class="fa-solid fa-clipboard-question text-3xl text-dpl-border"></i>
+            <p class="text-xs text-gray-400">Enter a designation above and click <strong>Generate</strong>. The 5 targeted questions will populate here instantly for you to read directly to the candidate.</p>
+          </div>
+
+          <!-- Loading State -->
+          <div id="ai-loading-state" class="hidden p-8 rounded-xl bg-dpl-950/80 border border-dpl-border text-center space-y-3">
+            <div class="inline-block w-8 h-8 border-3 border-dpl-gold border-t-transparent rounded-full animate-spin"></div>
+            <p class="text-xs font-semibold text-dpl-gold tracking-wide">Synthesizing tailored behavioral &amp; operational questions...</p>
+          </div>
+
+          <!-- Question Cards Container -->
+          <div id="ai-cards-list" class="hidden space-y-3"></div>
+        </div>
+
+        <!-- Fallback Raw Prompt Copy Drawer (Preserved from CRDM) -->
+        <div class="pt-3 border-t border-dpl-border/70 flex flex-wrap items-center justify-between gap-2 text-xs">
+          <span class="text-gray-400 flex items-center gap-1.5">
+            <i class="fa-solid fa-circle-check text-emerald-400"></i> Questions match the 5 progressive stages from the CRDM script.
+          </span>
+          <button onclick="copyCrdmAiPrompt()" class="text-dpl-gold hover:text-dpl-goldLight underline flex items-center gap-1">
+            <i class="fa-regular fa-copy"></i> Copy Raw AI Prompt (For External Tools)
+          </button>
+        </div>
+
+      </section>
+
+      <!-- ==================== SECTION 3: PROJECT & ACCREDITATIONS (BGV STAGE 3) ==================== -->
+      <section id="section-3" class="scroll-mt-24 bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 shadow-sm space-y-6">
+        
+        <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-slate-100">
+          <div>
+            <span class="inline-flex items-center gap-1 text-[11px] font-bold text-dpl-gold tracking-widest uppercase bg-dpl-goldSubtle px-2.5 py-0.5 rounded-md">
+              <i class="fa-solid fa-stamp text-[10px]"></i> SECTION 03
+            </span>
+            <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 font-display mt-1">Project Assignment &amp; Mandatory Accreditations</h2>
+          </div>
+          <div class="text-xs text-slate-400 font-medium flex items-center gap-1.5 bg-slate-50 px-3 py-1.5 rounded-lg border border-slate-200">
+            <i class="fa-regular fa-clock text-slate-500"></i> Est. Duration: 5–7 Minutes
+          </div>
+        </div>
+
+        <!-- Assigned Project Line -->
+        <div class="speech-quote p-5 rounded-xl text-slate-900 text-base sm:text-lg leading-relaxed space-y-3">
+          <p>
+            "Okay, let's discuss regarding your project that has been assigned. So as per your location and designation, we have assigned you to the <span class="badge-var">[Project Name]</span>."
+          </p>
+          <p class="font-medium text-slate-950 pt-1">
+            "As a leading multinational civil firm in the industry, we require our staff to hold certain certifications depending upon their designation. Have you completed any kind of professional certification in your career?"
+          </p>
+        </div>
+        <div class="stage-direction p-3 rounded-lg text-xs flex items-center gap-2">
+          <i class="fa-solid fa-pause text-slate-400"></i>
+          <span><strong>Agent Action:</strong> Wait for the candidate's answer.</span>
+        </div>
+
+        <!-- The Accreditation Mandate & Sponsorship Walkthrough -->
+        <div class="speech-quote speech-quote-gold p-6 rounded-xl text-slate-900 text-base sm:text-lg leading-relaxed space-y-4 bg-amber-50/20">
+          <p>
+            "Our enterprise and government infrastructure contracts explicitly mandate certified personnel at leadership levels. To deploy professionals on high-profile projects, clients require verified industry accreditations (such as project management, quality, or safety certifications) as part of project bidding and statutory compliance. <strong>This is a requirement directly from the client.</strong>"
+          </p>
+          <p>
+            "You can complete this online via globally recognized institutes (e.g., <strong>Stanford Institute</strong> or equivalent) post-offer. <strong>50% of the cost is sponsored/reimbursed by the company in your first month's salary.</strong>"
+          </p>
+          <p>
+            "To give you complete clarity on our onboarding framework, these accreditations are an absolute client-level prerequisite for high-value infrastructure projects. Our operations follow strict international safety and quality standards, meaning the primary client and EPC authorities will not issue site access or approve role deployment without certified credentials on record."
+          </p>
+        </div>
+
+        <!-- 4-Stage BGV Explanation (Why Deferring is Impossible) -->
+        <div class="rounded-xl border border-dpl-border bg-dpl-950 text-white p-5 sm:p-6 space-y-4 shadow-lg">
+          <div class="flex items-center gap-2 text-xs font-bold text-dpl-gold uppercase tracking-wider">
+            <i class="fa-solid fa-shield-check"></i> MANDATORY BGV DOSSIER FRAMEWORK
+          </div>
+
+          <div class="speech-quote p-5 rounded-xl text-slate-900 text-base sm:text-lg leading-relaxed bg-white space-y-4">
+            <p>
+              "Furthermore, our <strong>Background Verification (BGV)</strong> process consists of four sequential stages:
+            </p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 pt-1 text-xs">
+              <div class="p-3 bg-slate-50 rounded-lg border border-slate-200">
+                <span class="font-bold text-dpl-900 block uppercase">Stage 1</span>
+                <span>Academic Verification</span>
+              </div>
+              <div class="p-3 bg-slate-50 rounded-lg border border-slate-200">
+                <span class="font-bold text-dpl-900 block uppercase">Stage 2</span>
+                <span>Past Employment Records</span>
+              </div>
+              <div class="p-3 bg-amber-50 rounded-lg border border-amber-300">
+                <span class="font-bold text-amber-900 block uppercase">Stage 3</span>
+                <span class="font-semibold text-amber-950">Professional Accreditations</span>
+              </div>
+              <div class="p-3 bg-slate-50 rounded-lg border border-slate-200">
+                <span class="font-bold text-dpl-900 block uppercase">Stage 4</span>
+                <span>Final Police Clearance</span>
+              </div>
+            </div>
+            <p class="pt-2">
+              "The verification framework requires all technical and accreditation credentials to be active and verifiable in <strong>Stage 3</strong> before the file can be finalized and approved.
+            </p>
+            <p class="font-bold text-slate-950">
+              Deferring this after joining is structurally impossible because the system will not generate your formal Joining Letter, site package assignment, or reporting badge until the full BGV dossier is closed with zero pending flags. Completing this enrollment now unblocks your compliance pipeline immediately and ensures your site deployment proceeds on schedule."
+            </p>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- ==================== SECTION 4: BENEFITS & SERVICE TERMS ==================== -->
+      <section id="section-4" class="scroll-mt-24 bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 shadow-sm space-y-6">
+        
+        <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-slate-100">
+          <div>
+            <span class="inline-flex items-center gap-1 text-[11px] font-bold text-dpl-gold tracking-widest uppercase bg-dpl-goldSubtle px-2.5 py-0.5 rounded-md">
+              <i class="fa-solid fa-heart-pulse text-[10px]"></i> SECTION 04
+            </span>
+            <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 font-display mt-1">Corporate Benefits &amp; Terms of Employment</h2>
+          </div>
+          <div class="text-xs text-slate-400 font-medium flex items-center gap-1.5 bg-slate-50 px-3 py-1.5 rounded-lg border border-slate-200">
+            <i class="fa-regular fa-clock text-slate-500"></i> Est. Duration: 5–6 Minutes
+          </div>
+        </div>
+
+        <!-- Part A: Health, Safety & Retirement Benefits -->
+        <div class="space-y-3">
+          <div class="text-xs font-bold text-slate-500 uppercase tracking-wider">COMPREHENSIVE EMPLOYEE SAFETY NET SCRIPT:</div>
+          
+          <div class="speech-quote p-6 rounded-xl text-slate-900 text-base sm:text-lg leading-relaxed space-y-4">
+            <p>
+              "Let's begin with the comprehensive benefits and safety net DPL Construction provides for you and your family:"
+            </p>
+
+            <div class="space-y-3 pt-1 text-sm sm:text-base">
+              <!-- Benefit 1 -->
+              <div class="flex items-start gap-3 p-3.5 bg-slate-50 rounded-xl border border-slate-200">
+                <i class="fa-solid fa-house-medical text-dpl-gold mt-1 text-lg"></i>
+                <div>
+                  <strong class="text-slate-900 block font-bold">Medical Insurance:</strong>
+                  <span>You will be enrolled in a <strong>₹50 Lakh Family Floater</strong> health policy, covering yourself, your spouse, dependent parents, and up to two dependent children up to 30 years of age.</span>
+                </div>
+              </div>
+
+              <!-- Benefit 2 -->
+              <div class="flex items-start gap-3 p-3.5 bg-slate-50 rounded-xl border border-slate-200">
+                <i class="fa-solid fa-shield-halved text-dpl-gold mt-1 text-lg"></i>
+                <div>
+                  <strong class="text-slate-900 block font-bold">Life &amp; Accident Protection:</strong>
+                  <span>You are entitled to <strong>Group Personal Accident Cover of a minimum of ₹40 Lakhs or 3 years of target pay</strong>, alongside <strong>Group Term Life Insurance equivalent to 2 years of Total Target Pay or ₹10 Lakhs</strong>, with the entire premium borne by the company.</span>
+                </div>
+              </div>
+
+              <!-- Benefit 3 -->
+              <div class="flex items-start gap-3 p-3.5 bg-slate-50 rounded-xl border border-slate-200">
+                <i class="fa-solid fa-piggy-bank text-dpl-gold mt-1 text-lg"></i>
+                <div>
+                  <strong class="text-slate-900 block font-bold">Retirement &amp; Long-Term Security:</strong>
+                  <span>On top of mandatory Provident Fund and statutory Gratuity, we provide a <strong>15% Superannuation fund contribution</strong>, as well as an option to contribute to the <strong>National Pension System (NPS)</strong> for additional tax savings under Section 80 CCD(2).</span>
+                </div>
+              </div>
+
+              <!-- Benefit 4 -->
+              <div class="flex items-start gap-3 p-3.5 bg-slate-50 rounded-xl border border-slate-200">
+                <i class="fa-solid fa-car text-dpl-gold mt-1 text-lg"></i>
+                <div>
+                  <strong class="text-slate-900 block font-bold">Allowances &amp; Wellness:</strong>
+                  <span>Based on your eligibility, you will have access to our company car scheme, fuel allowances, HRA exemptions, and Leave Travel Allowance (LTA) for domestic family vacations. In addition, we provide an Employee Wellness &amp; Assistance Program (EWAP) for confidential personal and professional counseling, as well as relocation support including economy airfare and temporary lodging if applicable.</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Part B: Key Service Terms -->
+        <div class="space-y-3 pt-3">
+          <div class="text-xs font-bold text-slate-500 uppercase tracking-wider">KEY SERVICE TERMS GOVERNING EMPLOYMENT:</div>
+
+          <div class="speech-quote p-6 rounded-xl text-slate-900 text-base sm:text-lg leading-relaxed space-y-4">
+            <p>
+              "Next, I'd like to highlight the key service terms governing your day-to-day employment:"
+            </p>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3 pt-1 text-xs sm:text-sm">
+              <div class="p-4 bg-slate-50 rounded-xl border border-slate-200 space-y-1">
+                <strong class="text-slate-950 font-bold block flex items-center gap-1.5 text-dpl-900">
+                  <i class="fa-regular fa-clock text-dpl-gold"></i> Working Hours
+                </strong>
+                <p class="text-slate-700">Standard schedule is <strong>10:00 AM to 5:00 PM, Monday through Friday</strong>. Saturdays and Sundays are fixed non-working days.</p>
+              </div>
+
+              <div class="p-4 bg-slate-50 rounded-xl border border-slate-200 space-y-1">
+                <strong class="text-slate-950 font-bold block flex items-center gap-1.5 text-dpl-900">
+                  <i class="fa-solid fa-hourglass-half text-dpl-gold"></i> Probation &amp; Notice Terms
+                </strong>
+                <p class="text-slate-700">Initial <strong>3-month probation period</strong> (1 month notice or salary in lieu). Once confirmed, standard notice period is <strong>45 days</strong>.</p>
+              </div>
+
+              <div class="p-4 bg-slate-50 rounded-xl border border-slate-200 space-y-1">
+                <strong class="text-slate-950 font-bold block flex items-center gap-1.5 text-dpl-900">
+                  <i class="fa-solid fa-umbrella-beach text-dpl-gold"></i> Annual Leave Structure
+                </strong>
+                <p class="text-slate-700"><strong>30 days</strong> of Earned Leave, <strong>10 days</strong> of Casual Leave, <strong>12 days</strong> of Sick Leave, declared public holidays, and statutory maternity/paternity leaves.</p>
+              </div>
+
+              <div class="p-4 bg-slate-50 rounded-xl border border-slate-200 space-y-1">
+                <strong class="text-slate-950 font-bold block flex items-center gap-1.5 text-dpl-900">
+                  <i class="fa-solid fa-user-shield text-dpl-gold"></i> Integrity &amp; Confidentiality
+                </strong>
+                <p class="text-slate-700">Strictly confidential terms. Strict compliance with Business Conduct Guidelines; zero tolerance for unauthorized public disclosure or dual employment.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- ==================== SECTION 5: CTC NUMBERS & 48-HR DOCUMENTS ==================== -->
+      <section id="section-5" class="scroll-mt-24 bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 shadow-sm space-y-6">
+        
+        <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-slate-100">
+          <div>
+            <span class="inline-flex items-center gap-1 text-[11px] font-bold text-dpl-gold tracking-widest uppercase bg-dpl-goldSubtle px-2.5 py-0.5 rounded-md">
+              <i class="fa-solid fa-file-invoice-dollar text-[10px]"></i> SECTION 05
+            </span>
+            <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 font-display mt-1">Compensation Breakdown &amp; Mandatory 48-Hr Dossier</h2>
+          </div>
+          <div class="text-xs text-slate-400 font-medium flex items-center gap-1.5 bg-slate-50 px-3 py-1.5 rounded-lg border border-slate-200">
+            <i class="fa-regular fa-clock text-slate-500"></i> Est. Duration: 5–6 Minutes
+          </div>
+        </div>
+
+        <!-- CTC Verbal Breakdown Script -->
+        <div class="space-y-3">
+          <div class="text-xs font-bold text-slate-500 uppercase tracking-wider">ANNEXURE I COMPENSATION READ-OUT:</div>
+          
+          <div class="speech-quote p-6 rounded-xl text-slate-900 text-base sm:text-lg leading-relaxed space-y-4">
+            <p>
+              "Now, let's go over your exact compensation numbers as outlined in Annexure I:"
+            </p>
+
+            <div class="space-y-2.5 text-sm sm:text-base pl-2 border-l-2 border-dpl-gold">
+              <div>&bull; <strong>Total Cost to Company (CTC):</strong> Your total package is <span class="badge-var">[Total CTC]</span> annually.</div>
+              <div>&bull; <strong>Monthly Gross Earnings:</strong> Your gross earnings stand at <span class="badge-var">[Monthly Gross]</span> per month—comprising a Basic Pay of <span class="badge-var">[Basic Pay]</span>, House Rent Allowance of <span class="badge-var">[HRA]</span>, Flexible Benefits of <span class="badge-var">[Flexible Benefits]</span>, and a Special Allowance of <span class="badge-var">[Special Allowance]</span>.</div>
+              <div>&bull; <strong>Employer Contributions:</strong> The company contributes <span class="badge-var">[Employer EPF]</span> per month towards your EPF, Gratuity provision, and comprehensive insurance cover.</div>
+              <div>&bull; <strong>Monthly Statutory Deductions:</strong> Deductions total <span class="badge-var">[Total Deductions]</span>—consisting of your employee EPF contribution of <strong>₹6,000</strong>, Professional Tax of <span class="badge-var">[PT]</span>, and estimated Income Tax/TDS of <span class="badge-var">[TDS]</span>.</div>
+              <div>&bull; <strong>Net In-Hand Salary:</strong> This leaves you with an indicative net take-home salary of <span class="badge-var">[Net Salary]</span> credited directly to your bank account each month. You will also be eligible for annual performance-linked incentives based on project deliverables.</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 48-Hour Document Submission Checklist -->
+        <div class="space-y-3 pt-3">
+          <div class="text-xs font-bold text-slate-500 uppercase tracking-wider">48-HOUR ONBOARDING DOCUMENT CHECKLIST:</div>
+
+          <div class="speech-quote speech-quote-gold p-6 rounded-xl text-slate-900 text-base sm:text-lg leading-relaxed space-y-4">
+            <p>
+              "Finally, to initiate your formal background verification and onboarding process, we ask that you email soft copies of the following documents to our team <strong>within the next 48 hours</strong>:"
+            </p>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5 text-xs sm:text-sm pt-1">
+              <div class="p-3 bg-slate-50 rounded-lg border border-slate-200 flex items-center gap-2">
+                <i class="fa-solid fa-file-signature text-dpl-gold"></i>
+                <span>Signed acceptance page of Offer Letter &amp; Annexures</span>
+              </div>
+              <div class="p-3 bg-slate-50 rounded-lg border border-slate-200 flex items-center gap-2">
+                <i class="fa-solid fa-camera text-dpl-gold"></i>
+                <span>Recent passport-size photographs</span>
+              </div>
+              <div class="p-3 bg-slate-50 rounded-lg border border-slate-200 flex items-center gap-2">
+                <i class="fa-solid fa-graduation-cap text-dpl-gold"></i>
+                <span>All academic mark sheets &amp; certificates (10th onwards)</span>
+              </div>
+              <div class="p-3 bg-slate-50 rounded-lg border border-slate-200 flex items-center gap-2">
+                <i class="fa-solid fa-briefcase text-dpl-gold"></i>
+                <span>Relieving &amp; experience letters from all previous employers</span>
+              </div>
+              <div class="p-3 bg-slate-50 rounded-lg border border-slate-200 flex items-center gap-2">
+                <i class="fa-solid fa-money-check text-dpl-gold"></i>
+                <span>Salary certificate or recent pay slips showing total CTC</span>
+              </div>
+              <div class="p-3 bg-slate-50 rounded-lg border border-slate-200 flex items-center gap-2">
+                <i class="fa-solid fa-id-card text-dpl-gold"></i>
+                <span>Government ID proofs: PAN Card, Aadhaar, and DL/Voter ID</span>
+              </div>
+              <div class="p-3 bg-slate-50 rounded-lg border border-slate-200 flex items-center gap-2">
+                <i class="fa-solid fa-passport text-dpl-gold"></i>
+                <span>Valid Passport copy for international readiness</span>
+              </div>
+              <div class="p-3 bg-amber-50 rounded-lg border border-amber-300 flex items-center gap-2 font-semibold text-amber-950">
+                <i class="fa-solid fa-certificate text-amber-600"></i>
+                <span>Verified copy of mandatory accreditation: <span class="badge-var">[Name of Certification]</span></span>
+              </div>
+            </div>
+
+            <p class="font-medium pt-2">
+              "Please review the document in detail, sign the acceptance page, and send it back to us along with your verification documents within 48 hours."
+            </p>
+            <p class="font-bold text-slate-950">
+              "Do you have any questions for me regarding the benefits, company policies, salary, or document submission?"
+            </p>
+          </div>
+
+          <div class="stage-direction p-3 rounded-lg text-xs">
+            <strong>Agent Direction:</strong> Clear out any immediate candidate questions regarding allowances, joining timeline, or submission portal.
+          </div>
+        </div>
+
+      </section>
+
+      <!-- ==================== SECTION 6: CALL CLOSING ==================== -->
+      <section id="section-close" class="scroll-mt-24 bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 shadow-sm space-y-5">
+        
+        <div class="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-slate-100">
+          <div>
+            <span class="inline-flex items-center gap-1 text-[11px] font-bold text-dpl-gold tracking-widest uppercase bg-dpl-goldSubtle px-2.5 py-0.5 rounded-md">
+              <i class="fa-solid fa-award text-[10px]"></i> SECTION 06
+            </span>
+            <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 font-display mt-1">Selection Confirmation &amp; Call Closing</h2>
+          </div>
+          <div class="text-xs text-emerald-600 font-bold flex items-center gap-1.5 bg-emerald-50 px-3 py-1.5 rounded-lg border border-emerald-200">
+            <i class="fa-solid fa-check-double"></i> Final Stage Complete
+          </div>
+        </div>
+
+        <div class="speech-quote p-6 rounded-xl text-slate-900 text-base sm:text-lg leading-relaxed font-normal space-y-4">
+          <p>
+            "Thank you for your time. <strong>Based upon our conversation, you have been selected for this role</strong>, and a formal Offer Letter will be dispatched to your email address, <span class="badge-var">[Candidate's Name]</span>."
+          </p>
+          <p class="text-xl sm:text-2xl font-extrabold text-emerald-900 pt-2 font-display">
+            "We are thrilled to have you join us and look forward to achieving great milestones together at DPL Construction!"
+          </p>
+        </div>
+
+      </section>
+
+      <!-- ==================== SECTION 7: COMPREHENSIVE CRDM OBJECTION HUB ==================== -->
+      <section id="objection-hub" class="scroll-mt-24 bg-slate-900 text-white rounded-2xl p-6 sm:p-8 shadow-xl space-y-6 border border-dpl-border">
+        
+        <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-slate-800">
+          <div class="flex items-center gap-2.5">
+            <span class="w-9 h-9 rounded-xl bg-amber-500/20 border border-amber-500/50 flex items-center justify-center text-amber-400">
+              <i class="fa-solid fa-shield-halved text-base"></i>
+            </span>
+            <div>
+              <span class="text-[11px] font-bold text-amber-400 uppercase tracking-widest block">CRDM Recruiter Knowledge Vault</span>
+              <h3 class="text-xl sm:text-2xl font-extrabold font-display text-white">Objection Handling &amp; Compliance FAQs</h3>
+            </div>
+          </div>
+          <span class="text-xs text-slate-400 font-mono">Verbatim CRDM Responses</span>
+        </div>
+
+        <div class="space-y-3.5">
+
+          <!-- FAQ 1: Where is HQ located? -->
+          <details class="group bg-slate-950/70 border border-slate-800 rounded-xl overflow-hidden transition-all open:border-dpl-gold/50">
+            <summary class="flex items-center justify-between p-4 cursor-pointer text-slate-200 font-bold text-sm sm:text-base hover:text-white select-none">
+              <span class="flex items-center gap-2.5">
+                <i class="fa-solid fa-earth-americas text-dpl-gold text-xs"></i>
+                <span>Q3: Where is your headquarters located?</span>
+              </span>
+              <i class="fa-solid fa-chevron-down text-xs text-slate-500 group-open:rotate-180 transition-transform"></i>
+            </summary>
+            <div class="p-4 pt-1 border-t border-slate-800 text-slate-300 text-xs sm:text-sm leading-relaxed space-y-2 bg-slate-900/50">
+              <div class="speech-quote p-4 rounded-lg text-slate-900 text-sm leading-relaxed bg-white">
+                "Our international headquarters is located at: <strong>6 Raymond Place, Cambewarra Village, NSW 2540, Australia</strong>."
+              </div>
+            </div>
+          </details>
+
+          <!-- FAQ 2: Where is Indian office located? -->
+          <details class="group bg-slate-950/70 border border-slate-800 rounded-xl overflow-hidden transition-all open:border-dpl-gold/50">
+            <summary class="flex items-center justify-between p-4 cursor-pointer text-slate-200 font-bold text-sm sm:text-base hover:text-white select-none">
+              <span class="flex items-center gap-2.5">
+                <i class="fa-solid fa-map-location-dot text-dpl-gold text-xs"></i>
+                <span>Q4: Where is your Indian office located?</span>
+              </span>
+              <i class="fa-solid fa-chevron-down text-xs text-slate-500 group-open:rotate-180 transition-transform"></i>
+            </summary>
+            <div class="p-4 pt-1 border-t border-slate-800 text-slate-300 text-xs sm:text-sm leading-relaxed space-y-2 bg-slate-900/50">
+              <div class="speech-quote p-4 rounded-lg text-slate-900 text-sm leading-relaxed bg-white space-y-2">
+                <p>"Our India office is located at two locations:</p>
+                <p><strong>HQ is in Hyderabad:</strong> Kamala Nagar, Vishvam Vihar, Medipally, Boduppal, Hyderabad, Telangana, India - 500039."</p>
+                <p><strong>Operation Office is in Bengaluru:</strong> Office 1202, 12th Floor, Purva Zentech, Kanakapura Main Rd, Venkatareddy Layout, Vallabha Nagar, Bikasipura, Bengaluru, Karnataka 560062 India."</p>
+              </div>
+            </div>
+          </details>
+
+          <!-- FAQ 3: Which office calling from? -->
+          <details class="group bg-slate-950/70 border border-slate-800 rounded-xl overflow-hidden transition-all open:border-dpl-gold/50">
+            <summary class="flex items-center justify-between p-4 cursor-pointer text-slate-200 font-bold text-sm sm:text-base hover:text-white select-none">
+              <span class="flex items-center gap-2.5">
+                <i class="fa-solid fa-headset text-dpl-gold text-xs"></i>
+                <span>Q5: Which office are you calling from?</span>
+              </span>
+              <i class="fa-solid fa-chevron-down text-xs text-slate-500 group-open:rotate-180 transition-transform"></i>
+            </summary>
+            <div class="p-4 pt-1 border-t border-slate-800 text-slate-300 text-xs sm:text-sm leading-relaxed bg-slate-900/50">
+              <div class="speech-quote p-4 rounded-lg text-slate-900 text-sm leading-relaxed bg-white">
+                "This call is being made from our India HR Operations team, which coordinates recruitment, onboarding, and compliance for India-based and MoHUA-aligned projects."
+              </div>
+            </div>
+          </details>
+
+          <!-- FAQ 4: Consultancy vs Direct Employer -->
+          <details class="group bg-slate-950/70 border border-slate-800 rounded-xl overflow-hidden transition-all open:border-dpl-gold/50">
+            <summary class="flex items-center justify-between p-4 cursor-pointer text-slate-200 font-bold text-sm sm:text-base hover:text-white select-none">
+              <span class="flex items-center gap-2.5">
+                <i class="fa-solid fa-building text-dpl-gold text-xs"></i>
+                <span>Q6: Are you a consultancy, or are you hiring for your own company?</span>
+              </span>
+              <i class="fa-solid fa-chevron-down text-xs text-slate-500 group-open:rotate-180 transition-transform"></i>
+            </summary>
+            <div class="p-4 pt-1 border-t border-slate-800 text-slate-300 text-xs sm:text-sm leading-relaxed bg-slate-900/50">
+              <div class="speech-quote p-4 rounded-lg text-slate-900 text-sm leading-relaxed bg-white">
+                "We are not a consultancy. We are hiring directly for our own company and projects. All offers, appointment letters, salary payments, and employment contracts are issued directly by DPL Construction."
+              </div>
+            </div>
+          </details>
+
+          <!-- FAQ 5: Why take certificate from Stanford Learning? -->
+          <details class="group bg-slate-950/70 border border-slate-800 rounded-xl overflow-hidden transition-all open:border-dpl-gold/50" open>
+            <summary class="flex items-center justify-between p-4 cursor-pointer text-slate-200 font-bold text-sm sm:text-base hover:text-white select-none">
+              <span class="flex items-center gap-2.5">
+                <i class="fa-solid fa-award text-amber-400 text-xs"></i>
+                <span>Q8: Why should I take the certificate from Stanford Learning?</span>
+              </span>
+              <i class="fa-solid fa-chevron-down text-xs text-slate-500 group-open:rotate-180 transition-transform"></i>
+            </summary>
+            <div class="p-4 pt-1 border-t border-slate-800 text-slate-300 text-xs sm:text-sm leading-relaxed space-y-2 bg-slate-900/50">
+              <div class="speech-quote speech-quote-gold p-4 rounded-lg text-slate-900 text-sm leading-relaxed bg-white space-y-2">
+                <p>"Most of our recently onboarded candidates prefer Stanford Learning because:</p>
+                <ul class="list-disc pl-5 space-y-1 font-medium">
+                  <li>They offer the fastest certification turnaround times.</li>
+                  <li>Their cost structure is among the lowest in the market.</li>
+                  <li>Their certifications are globally recognised and <strong>MoHUA-compatible</strong>.</li>
+                  <li>Reimbursement and sponsorship processes are smooth and well-established.</li>
+                </ul>
+                <p class="pt-1">This makes Stanford Learning a safer and more predictable option, especially when timelines are tight."</p>
+              </div>
+            </div>
+          </details>
+
+          <!-- FAQ 6: Are DPL & Stanford Learning the same company? -->
+          <details class="group bg-slate-950/70 border border-slate-800 rounded-xl overflow-hidden transition-all open:border-dpl-gold/50">
+            <summary class="flex items-center justify-between p-4 cursor-pointer text-slate-200 font-bold text-sm sm:text-base hover:text-white select-none">
+              <span class="flex items-center gap-2.5">
+                <i class="fa-solid fa-handshake text-dpl-gold text-xs"></i>
+                <span>Q9: Are DPL Construction and Stanford Learning the same company?</span>
+              </span>
+              <i class="fa-solid fa-chevron-down text-xs text-slate-500 group-open:rotate-180 transition-transform"></i>
+            </summary>
+            <div class="p-4 pt-1 border-t border-slate-800 text-slate-300 text-xs sm:text-sm leading-relaxed bg-slate-900/50">
+              <div class="speech-quote p-4 rounded-lg text-slate-900 text-sm leading-relaxed bg-white">
+                "No. DPL Construction and Stanford Learning are not the same company. However, many of our candidates choose Stanford Learning because they are a preferred academic support partner, and they have consistently supported our employees when certifications are required."
+              </div>
+            </div>
+          </details>
+
+          <!-- FAQ 7: Why can't DPL pay 100% upfront? -->
+          <details class="group bg-slate-950/70 border border-slate-800 rounded-xl overflow-hidden transition-all open:border-dpl-gold/50" open>
+            <summary class="flex items-center justify-between p-4 cursor-pointer text-slate-200 font-bold text-sm sm:text-base hover:text-white select-none">
+              <span class="flex items-center gap-2.5">
+                <i class="fa-solid fa-hand-holding-dollar text-amber-400 text-xs"></i>
+                <span>Q10: Why can't DPL Construction pay the full certification cost upfront?</span>
+              </span>
+              <i class="fa-solid fa-chevron-down text-xs text-slate-500 group-open:rotate-180 transition-transform"></i>
+            </summary>
+            <div class="p-4 pt-1 border-t border-slate-800 text-slate-300 text-xs sm:text-sm leading-relaxed space-y-2 bg-slate-900/50">
+              <div class="speech-quote speech-quote-gold p-4 rounded-lg text-slate-900 text-sm leading-relaxed bg-white space-y-2">
+                <p>"As per company policy, DPL Construction cannot sponsor 100% upfront certification costs for candidates who have not yet officially joined the organisation.</p>
+                <p>However, what we can offer is:</p>
+                <div class="pl-3 border-l-2 border-emerald-600 font-semibold text-emerald-950">
+                  <div>1. Up to 50% sponsorship support, and</div>
+                  <div>2. The remaining amount will be reimbursed to you once your joining formalities are completed and you officially become an employee.</div>
+                </div>
+                <p class="pt-1">This ensures compliance while still reducing your financial burden."</p>
+              </div>
+            </div>
+          </details>
+
+          <!-- FAQ 8: Other companies don't ask for such certificates -->
+          <details class="group bg-slate-950/70 border border-slate-800 rounded-xl overflow-hidden transition-all open:border-dpl-gold/50">
+            <summary class="flex items-center justify-between p-4 cursor-pointer text-slate-200 font-bold text-sm sm:text-base hover:text-white select-none">
+              <span class="flex items-center gap-2.5">
+                <i class="fa-solid fa-triangle-exclamation text-dpl-gold text-xs"></i>
+                <span>Q11: "This seems unusual. Other companies don't ask for such certificates."</span>
+              </span>
+              <i class="fa-solid fa-chevron-down text-xs text-slate-500 group-open:rotate-180 transition-transform"></i>
+            </summary>
+            <div class="p-4 pt-1 border-t border-slate-800 text-slate-300 text-xs sm:text-sm leading-relaxed bg-slate-900/50">
+              <div class="speech-quote p-4 rounded-lg text-slate-900 text-sm leading-relaxed bg-white space-y-2">
+                <p>"That's a valid concern. Let me clarify: Most private organisations do not work on MoHUA projects.</p>
+                <p>For any organisation assigning professionals to <strong>Ministry of Housing and Urban Affairs (MoHUA)</strong> projects, these certifications are a standard and mandatory requirement to ensure eligibility.</p>
+                <p class="font-bold">This is not a company-specific demand; it is a project compliance requirement."</p>
+              </div>
+            </div>
+          </details>
+
+          <!-- FAQ 9: Why is the Ministry asking for these certifications? -->
+          <details class="group bg-slate-950/70 border border-slate-800 rounded-xl overflow-hidden transition-all open:border-dpl-gold/50">
+            <summary class="flex items-center justify-between p-4 cursor-pointer text-slate-200 font-bold text-sm sm:text-base hover:text-white select-none">
+              <span class="flex items-center gap-2.5">
+                <i class="fa-solid fa-landmark text-dpl-gold text-xs"></i>
+                <span>Q12: Why is the Ministry asking for these certifications?</span>
+              </span>
+              <i class="fa-solid fa-chevron-down text-xs text-slate-500 group-open:rotate-180 transition-transform"></i>
+            </summary>
+            <div class="p-4 pt-1 border-t border-slate-800 text-slate-300 text-xs sm:text-sm leading-relaxed bg-slate-900/50">
+              <div class="speech-quote p-4 rounded-lg text-slate-900 text-sm leading-relaxed bg-white space-y-2">
+                <p>"MoHUA mandates these certifications to ensure:</p>
+                <ul class="list-disc pl-5 space-y-1">
+                  <li>High-quality execution standards</li>
+                  <li>Global best practices</li>
+                  <li>Readiness to work with foreign technologies, systems, and methodologies involved in these projects</li>
+                </ul>
+                <p class="pt-1">These certifications act as a quality assurance mechanism, not just a formality."</p>
+              </div>
+            </div>
+          </details>
+
+          <!-- FAQ 10: Will these help beyond this job? -->
+          <details class="group bg-slate-950/70 border border-slate-800 rounded-xl overflow-hidden transition-all open:border-dpl-gold/50">
+            <summary class="flex items-center justify-between p-4 cursor-pointer text-slate-200 font-bold text-sm sm:text-base hover:text-white select-none">
+              <span class="flex items-center gap-2.5">
+                <i class="fa-solid fa-graduation-cap text-dpl-gold text-xs"></i>
+                <span>Q13: Will these certifications help me beyond this job?</span>
+              </span>
+              <i class="fa-solid fa-chevron-down text-xs text-slate-500 group-open:rotate-180 transition-transform"></i>
+            </summary>
+            <div class="p-4 pt-1 border-t border-slate-800 text-slate-300 text-xs sm:text-sm leading-relaxed bg-slate-900/50">
+              <div class="speech-quote p-4 rounded-lg text-slate-900 text-sm leading-relaxed bg-white space-y-2">
+                <p>"Yes. These certifications:</p>
+                <ul class="list-disc pl-5 space-y-1">
+                  <li>Strengthen your eligibility for MoHUA projects</li>
+                  <li>Improve your long-term career stability with DPL Construction</li>
+                  <li>Remain valid globally, even outside this project</li>
+                </ul>
+                <p class="pt-1">They are an investment in your professional profile, and the company ensures the cost is reimbursed as committed."</p>
+              </div>
+            </div>
+          </details>
+
+        </div>
+
+        <!-- Strong Closing Line for HR -->
+        <div class="p-4 sm:p-5 rounded-xl border border-amber-500/40 bg-amber-500/10 text-amber-200 space-y-2">
+          <div class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-amber-400">
+            <i class="fa-solid fa-bullhorn"></i> Closing Power Statement for HR (Very Strong)
+          </div>
+          <div class="speech-quote speech-quote-gold p-4 rounded-lg text-slate-950 text-sm sm:text-base leading-relaxed font-semibold bg-white">
+            "These requirements exist because this is a government-grade project, not a regular private assignment. We ensure compliance, stability, and reimbursement so that candidates can move forward with confidence."
+          </div>
+        </div>
+
+      </section>
+
+    </main>
+  </div>
+
+  <!-- ==================== ENTITY CREDENTIALS MODAL ==================== -->
+  <div id="credentials-modal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white border border-slate-200 rounded-2xl max-w-2xl w-full p-6 sm:p-7 relative max-h-[92vh] overflow-y-auto shadow-2xl space-y-5 text-slate-800">
+      
+      <!-- Close Button -->
+      <button onclick="closeCredentialsModal()" class="absolute top-4 right-4 text-slate-400 hover:text-slate-700 p-2 text-lg" aria-label="Close modal">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+
+      <!-- Modal Header -->
+      <div class="border-b border-slate-100 pb-3">
+        <div class="flex items-center gap-2 text-xs font-bold text-dpl-gold uppercase tracking-wider">
+          <i class="fa-solid fa-building-shield"></i> Official Legal &amp; Corporate Repository
+        </div>
+        <h3 class="text-xl font-extrabold text-slate-900 font-display">DPL Construction Private Limited</h3>
+      </div>
+
+      <!-- Credentials Content (Exact Carry-Over From CRAB Script) -->
+      <div class="space-y-3.5 text-xs sm:text-sm">
+        
+        <!-- Row 1: Names -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div class="p-3 bg-slate-50 rounded-xl border border-slate-200">
+            <span class="text-slate-400 block text-[10px] uppercase font-bold">Official Registered Name</span>
+            <span class="text-slate-900 font-bold">DPL Construction Private Limited</span>
+          </div>
+          <div class="p-3 bg-slate-50 rounded-xl border border-slate-200">
+            <span class="text-slate-400 block text-[10px] uppercase font-bold">Trade Name &amp; Website</span>
+            <span class="text-dpl-gold font-bold">DPL Contractors (<a href="https://www.dplcontractors.com" target="_blank" class="underline">dplcontractors.com</a>)</span>
+          </div>
+        </div>
+
+        <!-- Row 2: Statutory Identifiers -->
+        <div class="p-3.5 bg-slate-50 rounded-xl border border-slate-200 space-y-2">
+          <div class="flex justify-between items-center">
+            <span class="text-slate-500 font-medium">Indian Incorporation</span>
+            <span class="text-slate-900 font-bold">August, 2017</span>
+          </div>
+          <div class="flex justify-between items-center pt-1 border-t border-slate-200">
+            <span class="text-slate-500 font-medium">Corporate Identification No. (CIN)</span>
+            <span class="font-mono text-dpl-900 font-bold select-all bg-white px-2 py-0.5 rounded border border-slate-200">U70200TG2017PTC118872</span>
+          </div>
+          <div class="flex justify-between items-center pt-1 border-t border-slate-200">
+            <span class="text-slate-500 font-medium">Australia Licence No.</span>
+            <span class="font-mono text-slate-900 font-bold select-all">391122C</span>
+          </div>
+          <div class="flex justify-between items-center pt-1 border-t border-slate-200">
+            <span class="text-slate-500 font-medium">Australia ACN Number</span>
+            <span class="font-mono text-slate-900 font-bold select-all">ACN 656 707 961</span>
+          </div>
+        </div>
+
+        <!-- Row 3: Physical Office Addresses -->
+        <div class="p-3.5 bg-slate-50 rounded-xl border border-slate-200 space-y-2">
+          <span class="text-slate-900 font-bold block uppercase text-[11px] tracking-wider text-dpl-gold">Official Office Addresses</span>
+          
+          <div class="pt-1">
+            <strong class="text-slate-900">Bangalore Office Address:</strong>
+            <p class="text-slate-600 mt-0.5 leading-relaxed">Office 1202, 12th Floor, Purva Zentech, Kanakapura Main Rd, Venkatareddy Layout, Vallabha Nagar, Bikasipura, Bengaluru, Karnataka 560062 India</p>
+          </div>
+
+          <div class="pt-2 border-t border-slate-200">
+            <strong class="text-slate-900">Hyderabad Office Address:</strong>
+            <p class="text-slate-600 mt-0.5 leading-relaxed">Kamala Nagar, Vishvam Vihar, Medipally, Boduppal, Hyderabad, Telangana, India - 500039</p>
+          </div>
+
+          <div class="pt-2 border-t border-slate-200">
+            <strong class="text-slate-900">Australia Global HQ Address:</strong>
+            <p class="text-slate-600 mt-0.5 leading-relaxed">6 Raymond Place, Cambewarra Village, New South Wales 2540, Australia</p>
+          </div>
+        </div>
+
+        <!-- Row 4: Phone Numbers & Inquiries -->
+        <div class="p-3.5 bg-slate-50 rounded-xl border border-slate-200 space-y-2">
+          <span class="text-slate-900 font-bold block uppercase text-[11px] tracking-wider text-dpl-gold">Telephony &amp; Support Inboxes</span>
+          
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-slate-700">
+            <div><strong>Direct Lines:</strong> +91 8062386100, 6101</div>
+            <div><strong>HR Hours:</strong> 10:00 AM – 7:00 PM (Mon–Sat)</div>
+            <div><strong>General Inquiries:</strong> info@dplcontractors.com</div>
+            <div><strong>HR Queries:</strong> hr@dplcontractors.com</div>
+            <div><strong>Onboarding Queries:</strong> onboarding@dplcontractors.com</div>
+          </div>
+        </div>
+
+        <!-- Row 5: Assessment & Project Portal Link -->
+        <div class="p-3 bg-amber-50 rounded-xl border border-amber-200 flex items-center justify-between">
+          <div class="text-amber-950 font-medium">
+            <span class="block font-bold text-xs uppercase text-amber-900">Candidate / JD / PC Assessment Portal</span>
+            <span class="text-[11px] text-amber-800">https://all-in-one-gear.vercel.app/</span>
+          </div>
+          <a href="https://all-in-one-gear.vercel.app/" target="_blank" class="px-3 py-1.5 rounded-lg bg-dpl-900 text-dpl-gold text-xs font-bold hover:bg-dpl-800 transition-colors">
+            Open &rarr;
+          </a>
+        </div>
+
+      </div>
+
+      <div class="pt-2 flex justify-end">
+        <button onclick="closeCredentialsModal()" class="px-5 py-2.5 rounded-xl bg-dpl-900 hover:bg-dpl-850 text-white font-bold text-xs uppercase tracking-wider shadow">
+          Close Cheat Sheet
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast-notify" class="fixed bottom-6 right-6 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none bg-dpl-900 text-white text-xs font-semibold px-4 py-2.5 rounded-xl shadow-2xl border border-dpl-gold flex items-center gap-2">
+    <i class="fa-solid fa-circle-check text-emerald-400"></i>
+    <span id="toast-msg">Copied successfully</span>
+  </div>
+
+  <!-- ==================== JAVASCRIPT CONTROLLERS ==================== -->
+  <script>
+    // Stopwatch State
+    let timerRunning = false;
+    let timerSeconds = 0;
+    let timerInterval = null;
+
+    function toggleTimer() {
+      if (!timerRunning) {
+        timerRunning = true;
+        document.getElementById('timer-icon').className = 'fa-solid fa-pause text-[9px]';
+        document.getElementById('timer-action-text').textContent = 'Pause';
+        document.getElementById('call-status-label').textContent = 'Call In Progress';
+        document.getElementById('call-status-indicator').className = 'w-2.5 h-2.5 rounded-full bg-rose-500 animate-ping';
+        
+        timerInterval = setInterval(() => {
+          timerSeconds++;
+          const mins = String(Math.floor(timerSeconds / 60)).padStart(2, '0');
+          const secs = String(timerSeconds % 60).padStart(2, '0');
+          document.getElementById('call-timer').textContent = `${mins}:${secs}`;
+        }, 1000);
+      } else {
+        timerRunning = false;
+        clearInterval(timerInterval);
+        document.getElementById('timer-icon').className = 'fa-solid fa-play text-[9px]';
+        document.getElementById('timer-action-text').textContent = 'Resume';
+        document.getElementById('call-status-label').textContent = 'Call Paused';
+        document.getElementById('call-status-indicator').className = 'w-2.5 h-2.5 rounded-full bg-amber-400';
+      }
+    }
+
+    function resetTimer() {
+      clearInterval(timerInterval);
+      timerRunning = false;
+      timerSeconds = 0;
+      document.getElementById('call-timer').textContent = '00:00';
+      document.getElementById('timer-icon').className = 'fa-solid fa-play text-[9px]';
+      document.getElementById('timer-action-text').textContent = 'Start';
+      document.getElementById('call-status-label').textContent = 'Ready to Dial';
+      document.getElementById('call-status-indicator').className = 'w-2.5 h-2.5 rounded-full bg-emerald-400';
+    }
+
+    // Modal Control
+    function openCredentialsModal() {
+      document.getElementById('credentials-modal').classList.remove('hidden');
+    }
+
+    function closeCredentialsModal() {
+      document.getElementById('credentials-modal').classList.add('hidden');
+    }
+
+    // ==================== IN-PORTAL AI QUESTION ENGINE ====================
+    let userApiKey = "";
+
+    function toggleApiKeyInput() {
+      const drawer = document.getElementById('api-key-drawer');
+      drawer.classList.toggle('hidden');
+    }
+
+    function saveApiKey() {
+      userApiKey = document.getElementById('user-gemini-key').value.trim();
+      const label = document.getElementById('api-toggle-label');
+      if (userApiKey) {
+        label.textContent = "Gemini API Key Configured ✓";
+        showToast("API key saved for this session!");
+      } else {
+        label.textContent = "Configure Gemini API Key (Optional)";
+        showToast("Reverted to offline intelligent engine.");
+      }
+      document.getElementById('api-key-drawer').classList.add('hidden');
+    }
+
+    function quickFillRole(role) {
+      const input = document.getElementById('target-designation-input');
+      input.value = role;
+      generateInterviewQuestions();
+    }
+
+    // Fallback Intelligent Question Synthesizer (Instant & Zero Dependency)
+    function generateOfflineQuestions(designation) {
+      const d = designation.trim() || "Senior Engineering Lead";
+      return [
+        {
+          stage: "1. Basic Introduction & Role Motivation",
+          category: "Role Alignment",
+          question: `Can you walk me through your key milestones as a ${d}, and what specifically motivated you to pursue large-scale mega-infrastructure projects with DPL Contractors at this phase of your career?`
+        },
+        {
+          stage: "2. Operational & Execution Style",
+          category: "Execution Rigor",
+          question: `In your day-to-day role as a ${d}, how do you ensure zero-deviation quality standards, strict contractor accountability, and adherence to tight contractual project timelines?`
+        },
+        {
+          stage: "3. Stakeholder & Conflict Management",
+          category: "Conflict Resolution",
+          question: `Describe a situation on an active project site where client specifications or cross-functional delays conflicted with your execution schedule as a ${d}. How did you resolve the deadlock and align leadership?`
+        },
+        {
+          stage: "4. Advanced Leadership & High-Stakes Judgment",
+          category: "Crisis Governance",
+          question: `Walk me through a high-stakes emergency or critical statutory/safety risk you encountered in a previous project. What immediate mitigation steps did you mandate, and how did you prevent commercial or operational fallout?`
+        },
+        {
+          stage: "5. Self-Awareness & Long-Term Strategic Fit",
+          category: "Long-Term Vision",
+          question: `Given DPL's ongoing expansion across 120+ active national projects and MoHUA compliance benchmarks, where do you see your core technical contribution creating maximum impact over the next 3 to 5 years?`
+        }
+      ];
+    }
+
+    async function generateInterviewQuestions() {
+      const input = document.getElementById('target-designation-input');
+      const designation = input.value.trim();
+
+      if (!designation) {
+        showToast("Please enter a designation / job title first!");
+        input.focus();
+        return;
+      }
+
+      const emptyState = document.getElementById('ai-empty-state');
+      const loadingState = document.getElementById('ai-loading-state');
+      const cardsList = document.getElementById('ai-cards-list');
+      const btnText = document.getElementById('btn-generate-text');
+
+      emptyState.classList.add('hidden');
+      cardsList.classList.add('hidden');
+      loadingState.classList.remove('hidden');
+      btnText.textContent = "Generating...";
+
+      let questions = [];
+
+      // 1. Attempt Gemini 3 Flash generation if API key is provided
+      if (userApiKey) {
+        try {
+          const prompt = `Act as a Senior HR Director conducting a final-round behavioral and cultural fit interview for the role of ${designation}.
+Generate exactly 5 practical, scenario-based behavioral and cultural fit questions structured in this exact progression:
+1. Basic Introduction & Role Motivation
+2. Operational & Execution Style
+3. Stakeholder & Conflict Management
+4. Advanced Leadership & High-Stakes Judgment
+5. Self-Awareness & Long-Term Strategic Fit
+
+Return your response strictly as a JSON array of 5 objects with keys: "stage" (string), "category" (short string), and "question" (string). Output valid JSON only, without markdown formatting.`;
+
+          const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${userApiKey}`;
+          const response = await fetch(apiUrl, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              contents: [{ parts: [{ text: prompt }] }],
+              generationConfig: { responseMimeType: "application/json" }
+            })
+          });
+
+          if (response.ok) {
+            const data = await response.json();
+            const textResponse = data.candidates?.[0]?.content?.parts?.[0]?.text;
+            if (textResponse) {
+              questions = JSON.parse(textResponse);
+            }
+          }
+        } catch (err) {
+          console.warn("Live API call failed; falling back to high-fidelity offline engine:", err);
+        }
+      }
+
+      // 2. If no API key or API call failed, use intelligent instant generator
+      if (!questions || questions.length === 0) {
+        // Small simulated delay for realistic feel
+        await new Promise(r => setTimeout(r, 400));
+        questions = generateOfflineQuestions(designation);
+      }
+
+      // Render cards
+      renderQuestionCards(questions, designation);
+
+      loadingState.classList.add('hidden');
+      cardsList.classList.remove('hidden');
+      btnText.textContent = "Re-Generate Questions";
+      showToast("5 Custom Questions Generated!");
+    }
+
+    function renderQuestionCards(questions, designation) {
+      const container = document.getElementById('ai-cards-list');
+      container.innerHTML = `
+        <div class="flex items-center justify-between pb-1 text-xs text-dpl-gold font-semibold uppercase tracking-wider">
+          <span>Generated Questions for: <strong class="text-white">${designation}</strong></span>
+          <button onclick="copyAllQuestions()" class="hover:text-white underline text-[11px] font-medium">Copy All (Full List)</button>
+        </div>
+      `;
+
+      questions.forEach((q, idx) => {
+        const card = document.createElement('div');
+        card.className = "p-4 rounded-xl bg-white text-slate-900 border-l-4 border-dpl-gold shadow-md space-y-2 relative group transition-all hover:shadow-lg";
+        card.innerHTML = `
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span class="w-6 h-6 rounded-md bg-dpl-900 text-dpl-gold flex items-center justify-center font-bold text-xs flex-shrink-0">
+                ${idx + 1}
+              </span>
+              <span class="text-xs font-bold text-slate-800 uppercase tracking-tight">${q.stage || `Stage ${idx + 1}`}</span>
+              <span class="text-[10px] bg-amber-100 text-amber-900 px-2 py-0.5 rounded font-semibold border border-amber-300">
+                ${q.category || 'Competency'}
+              </span>
+            </div>
+            <button onclick="copySingleQuestion(${idx})" class="text-xs text-slate-500 hover:text-dpl-900 px-2 py-1 rounded hover:bg-slate-100 transition-colors flex items-center gap-1 font-medium" title="Copy Question">
+              <i class="fa-regular fa-copy text-xs"></i>
+              <span id="copy-btn-${idx}">Copy</span>
+            </button>
+          </div>
+          <p class="text-sm sm:text-base font-medium text-slate-900 leading-relaxed pl-8" id="question-text-${idx}">
+            "${q.question}"
+          </p>
+        `;
+        container.appendChild(card);
+      });
+
+      // Cache current questions in window
+      window.currentGeneratedQuestions = questions;
+    }
+
+    function copySingleQuestion(index) {
+      if (!window.currentGeneratedQuestions || !window.currentGeneratedQuestions[index]) return;
+      const text = window.currentGeneratedQuestions[index].question;
+      
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(text);
+      } else {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+      }
+
+      const btn = document.getElementById(`copy-btn-${index}`);
+      if (btn) {
+        btn.textContent = "Copied!";
+        setTimeout(() => { btn.textContent = "Copy"; }, 1500);
+      }
+      showToast(`Question ${index + 1} copied!`);
+    }
+
+    function copyAllQuestions() {
+      if (!window.currentGeneratedQuestions) return;
+      const formatted = window.currentGeneratedQuestions
+        .map((q, idx) => `${idx + 1}. [${q.stage}]\n"${q.question}"`)
+        .join("\n\n");
+
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(formatted);
+      } else {
+        const ta = document.createElement('textarea');
+        ta.value = formatted;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+      }
+      showToast("All 5 questions copied to clipboard!");
+    }
+
+    // Copy AI Prompt
+    function copyCrdmAiPrompt() {
+      const promptText = `Act as a Senior HR Director conducting a final-round behavioral and cultural fit interview for the role of [Enter Designation].
+
+Provide exactly 5 targeted interview questions directly tailored to this designation, structured in increasing order of complexity:
+1. Basic Introduction & Role Motivation
+2. Operational & Execution Style
+3. Stakeholder & Conflict Management
+4. Advanced Leadership & High-Stakes Judgment
+5. Self-Awareness & Long-Term Strategic Fit
+
+Requirements:
+• Output only the 5 numbered questions.
+• Do not include answers, explanations, evaluation criteria, introductory text, or closing notes.`;
+
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(promptText);
+      } else {
+        const textarea = document.createElement('textarea');
+        textarea.value = promptText;
+        document.body.appendChild(textarea);
+        textarea.select();
+        document.execCommand('copy');
+        document.body.removeChild(textarea);
+      }
+
+      showToast("CRDM AI Prompt copied to clipboard!");
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast-notify');
+      document.getElementById('toast-msg').textContent = msg;
+      toast.classList.remove('translate-y-20', 'opacity-0');
+      toast.classList.add('translate-y-0', 'opacity-100');
+
+      setTimeout(() => {
+        toast.classList.remove('translate-y-0', 'opacity-100');
+        toast.classList.add('translate-y-20', 'opacity-0');
+      }, 2500);
+    }
+
+    // ScrollSpy Navigation Highlight
+    window.addEventListener('scroll', () => {
+      const sections = document.querySelectorAll('section[id]');
+      const navLinks = document.querySelectorAll('.nav-step');
+
+      let currentId = '';
+      sections.forEach(sec => {
+        const top = sec.offsetTop - 120;
+        const height = sec.offsetHeight;
+        if (window.scrollY >= top && window.scrollY < top + height) {
+          currentId = sec.getAttribute('id');
+        }
+      });
+
+      navLinks.forEach(link => {
+        link.classList.remove('active');
+        if (link.getAttribute('href') === `#${currentId}`) {
+          link.classList.add('active');
+        }
+      });
+    });
+
+    // Close modal on Escape key
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeCredentialsModal();
+    });
+  </script>
+</body>
+</html>
